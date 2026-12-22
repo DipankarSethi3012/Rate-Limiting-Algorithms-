@@ -26,4 +26,13 @@ public class RedisScriptConfig {
         return script;
     }
 
+    @Bean
+    public DefaultRedisScript<List> leakyBucketScript() {
+        DefaultRedisScript<List> script = new DefaultRedisScript<>();
+        script.setLocation(new ClassPathResource("scripts/leaky_bucket.lua"));
+        script.setResultType(List.class);
+        return script;
+    }
+
+
 }
