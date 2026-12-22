@@ -17,4 +17,13 @@ public class RedisScriptConfig {
         script.setResultType(List.class);
         return script;
     }
+
+    @Bean
+    public DefaultRedisScript<List> slidingWindowScript() {
+        DefaultRedisScript<List> script = new DefaultRedisScript<>();
+        script.setLocation(new ClassPathResource("scripts/sliding_window.lua"));
+        script.setResultType(List.class);
+        return script;
+    }
+
 }
