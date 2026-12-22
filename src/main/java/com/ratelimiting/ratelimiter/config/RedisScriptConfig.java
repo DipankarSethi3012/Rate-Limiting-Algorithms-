@@ -34,5 +34,14 @@ public class RedisScriptConfig {
         return script;
     }
 
+    @Bean
+    public DefaultRedisScript<List> tokenBucketScript() {
+        DefaultRedisScript<List> script = new DefaultRedisScript<>();
+        script.setLocation(new ClassPathResource("scripts/token_bucket.lua"));
+        script.setResultType(List.class);
+        return script;
+    }
+
+
 
 }

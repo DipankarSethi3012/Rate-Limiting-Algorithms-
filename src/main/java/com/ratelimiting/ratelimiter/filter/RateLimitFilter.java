@@ -18,7 +18,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
 
     private final RateLimiter rateLimiter;
 
-    public RateLimitFilter(@Qualifier("leakyBucket") RateLimiter rateLimiter) {
+    public RateLimitFilter(@Qualifier("tokenBucket") RateLimiter rateLimiter) {
         this.rateLimiter = rateLimiter;
     }
 
